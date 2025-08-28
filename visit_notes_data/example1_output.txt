@@ -1,0 +1,26 @@
+DANE PACJENTA:
+Jan Kowalski, 45 lat
+
+Cel: dobór korekcji okularowej – byłem u pana 10 lat temu i byłem zadowolony z korekcji, obecne okulary nie są stare ale tam gdzie robiłem nie daję wiary, kiedy sobie sprawdzałem z daleka to widziałem lepiej OP niż OL, chodzę co roku do szpitala,
+
+Okulary od około 2 lat:
+OP +3,25 / -1,0 / 98
+OL +2,75 / -1,25 / 100
+
+Na komputer:
+OP +4,0 / -1,25 / 93
+OL +3,75 / -1,25 / 92
+
+Refrakcja:
+OP +3,25 / -1,5 / 98 V 0,6 – przyczyna nieostrości niejasna
+OL +3,0 / -1,5 / 85 V 1,0
+
+Na komputer:
+Add +1,75
+Okulary do komputera:
+OP +5,0 / -1,5 / 98
+OL +4,75 / -1,5 / 85
+
+ARK:
+OP +3,0 / -1,0 / 93 7,81 / 7,79 -0,12 × 58
+OL +2,75 / -0,75 / 89 7,77 / 7,71 -0,37 × 46

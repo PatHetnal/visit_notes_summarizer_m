@@ -1,0 +1,26 @@
+DANE PACJENTA:
+Anna Nowak, 50 lat
+
+Cel: kontrola i dobór nowych okularów do pracy biurowej oraz czytania – noszę okulary od 15 lat, ostatnia zmiana 4 lata temu, obecne szkła są zbyt słabe do bliży, trudności w czytaniu drobnego druku, sporadyczne bóle głowy po pracy przy komputerze.
+
+Okulary od około 4 lat:
+OP +1,75 / -0,75 / 95
+OL +1,50 / -0,50 / 85
+
+Do czytania:
+OP +3,00 / -0,75 / 95
+OL +2,75 / -0,50 / 85
+
+Refrakcja:
+OP +1,75 / -0,75 / 95 V 1,0
+OL +1,50 / -0,50 / 85 V 1,0
+
+Do czytania:
+Add +1,25
+Okulary do czytania:
+OP +3,00 / -0,75 / 95
+OL +2,75 / -0,50 / 85
+
+ARK:
+OP +1,50 / -0,75 / 92 7,92 / 7,88 -0,18 × 40
+OL +1,25 / -0,50 / 84 7,89 / 7,85 -0,15 × 125

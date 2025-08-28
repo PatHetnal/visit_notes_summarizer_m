@@ -1,0 +1,6 @@
+Sformatuj poniższą notatkę z wizyty zgodnie z następującym wzorem:
+
+1. Zachowaj wszystkie wartości liczbowe i dane kliniczne.
+2. Format wyjścia zgodny z przykładem poniżej. cel, moce obecnych okularów, moce komputerowe, refrakcja z ostrościami, addycja i wynikowe moce komputerowe, ARK z keratometrią.
+3. Pomijaj wszelkie dodatkowe informacje o pacjencie, jego zawodzie, warunkach pracy, badaniu odcinka przedniego i dna oka, jeśli nie są wymagane w skrócie.
+4. Nie dodawaj od siebie nowych danych.
