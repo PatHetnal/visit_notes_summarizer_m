@@ -141,7 +141,7 @@ else:
         st.error(f"Błąd inicjalizacji klienta OpenAI: {str(e)}")
         st.stop()
 
-    # Load prompts and examples from files
+    # Load prompts and examples from files - ALWAYS loaded regardless of visibility
     system_prompt_loaded = load_text_file("system_prompt.txt")
     user_prompt_loaded = load_text_file("user_prompt.txt")
     example1_input_loaded = load_text_file("example1_input.txt")
@@ -155,52 +155,62 @@ else:
         st.session_state.show_prompts = not st.session_state.show_prompts
         st.rerun()
     
-    if st.session_state.show_prompts:
-        col_system, col_user = st.columns(2)
-        
-        with col_system:
+    # ALWAYS create the text areas - visibility controlled by container
+    col_system, col_user = st.columns(2)
+    
+    with col_system:
+        if st.session_state.show_prompts:
             st.markdown("**Prompt Systemowy**")
-            system_prompt = st.text_area(
-                "System Prompt",
-                value=system_prompt_loaded,
-                height=150,
-                help="Zdefiniuj rolę AI i podejście do formatowania notatek",
-                label_visibility="collapsed",
-                key="system_prompt_area"
-            )
-            
-            # Save button for system prompt
-            if st.button("💾 Zapisz", key="save_system_prompt", help="Zapisz zmiany w prompt systemowy"):
-                success, message = save_text_file("system_prompt.txt", system_prompt)
-                if success:
-                    st.success(message)
-                else:
-                    st.error(message)
+        system_prompt = st.text_area(
+            "System Prompt",
+            value=system_prompt_loaded,
+            height=150,
+            help="Zdefiniuj rolę AI i podejście do formatowania notatek",
+            label_visibility="collapsed",
+            key="system_prompt_area"
+        )
         
-        with col_user:
+        # Save button for system prompt
+        if st.session_state.show_prompts and st.button("💾 Zapisz", key="save_system_prompt", help="Zapisz zmiany w prompt systemowy"):
+            success, message = save_text_file("system_prompt.txt", system_prompt)
+            if success:
+                st.success(message)
+            else:
+                st.error(message)
+    
+    with col_user:
+        if st.session_state.show_prompts:
             st.markdown("**Szablon Promptu Użytkownika**")
-            user_prompt = st.text_area(
-                "User Prompt",
-                value=user_prompt_loaded,
-                height=150,
-                help="Instrukcje dotyczące formatowania notatek",
-                label_visibility="collapsed",
-                key="user_prompt_area"
-            )
-            
-            # Save button for user prompt
-            if st.button("💾 Zapisz", key="save_user_prompt", help="Zapisz zmiany w prompt użytkownika"):
-                success, message = save_text_file("user_prompt.txt", user_prompt)
-                if success:
-                    st.success(message)
-                else:
-                    st.error(message)
+        user_prompt = st.text_area(
+            "User Prompt",
+            value=user_prompt_loaded,
+            height=150,
+            help="Instrukcje dotyczące formatowania notatek",
+            label_visibility="collapsed",
+            key="user_prompt_area"
+        )
         
+        # Save button for user prompt
+        if st.session_state.show_prompts and st.button("💾 Zapisz", key="save_user_prompt", help="Zapisz zmiany w prompt użytkownika"):
+            success, message = save_text_file("user_prompt.txt", user_prompt)
+            if success:
+                st.success(message)
+            else:
+                st.error(message)
+    
+    # Hide the entire prompts section visually when collapsed
+    if not st.session_state.show_prompts:
+        st.markdown("""
+        <style>
+        div[data-testid="stTextArea"]:has(textarea[aria-label="System Prompt"]),
+        div[data-testid="stTextArea"]:has(textarea[aria-label="User Prompt"]) {
+            display: none;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+    
+    if st.session_state.show_prompts:
         st.divider()
-    else:
-        # Use loaded values when section is collapsed
-        system_prompt = system_prompt_loaded
-        user_prompt = user_prompt_loaded
 
     # Second Row - Examples (Collapsible with arrow)
     examples_arrow = "▼" if st.session_state.show_examples else "►"
@@ -208,94 +218,104 @@ else:
         st.session_state.show_examples = not st.session_state.show_examples
         st.rerun()
     
-    if st.session_state.show_examples:
-        col_example1, col_example2 = st.columns(2)
-        
-        with col_example1:
+    # ALWAYS create the example text areas - visibility controlled by container
+    col_example1, col_example2 = st.columns(2)
+    
+    with col_example1:
+        if st.session_state.show_examples:
             st.markdown("**Przykład 1**")
-            
             st.markdown("*Notatka wejściowa:*")
-            example1_input = st.text_area(
-                "Example 1 Input",
-                value=example1_input_loaded,
-                height=120,
-                help="Przykład surowej notatki do sformatowania",
-                label_visibility="collapsed",
-                key="example1_input_area"
-            )
-            
-            # Save button for example 1 input
-            if st.button("💾 Zapisz", key="save_example1_input", help="Zapisz zmiany w przykład 1 wejście"):
-                success, message = save_text_file("example1_input.txt", example1_input)
-                if success:
-                    st.success(message)
-                else:
-                    st.error(message)
-            
-            st.markdown("*Oczekiwane wyjście:*")
-            example1_output = st.text_area(
-                "Example 1 Output",
-                value=example1_output_loaded,
-                height=120,
-                help="Przykład sformatowanej notatki",
-                label_visibility="collapsed",
-                key="example1_output_area"
-            )
-            
-            # Save button for example 1 output
-            if st.button("💾 Zapisz", key="save_example1_output", help="Zapisz zmiany w przykład 1 wyjście"):
-                success, message = save_text_file("example1_output.txt", example1_output)
-                if success:
-                    st.success(message)
-                else:
-                    st.error(message)
+        example1_input = st.text_area(
+            "Example 1 Input",
+            value=example1_input_loaded,
+            height=120,
+            help="Przykład surowej notatki do sformatowania",
+            label_visibility="collapsed",
+            key="example1_input_area"
+        )
         
-        with col_example2:
+        # Save button for example 1 input
+        if st.session_state.show_examples and st.button("💾 Zapisz", key="save_example1_input", help="Zapisz zmiany w przykład 1 wejście"):
+            success, message = save_text_file("example1_input.txt", example1_input)
+            if success:
+                st.success(message)
+            else:
+                st.error(message)
+        
+        if st.session_state.show_examples:
+            st.markdown("*Oczekiwane wyjście:*")
+        example1_output = st.text_area(
+            "Example 1 Output",
+            value=example1_output_loaded,
+            height=120,
+            help="Przykład sformatowanej notatki",
+            label_visibility="collapsed",
+            key="example1_output_area"
+        )
+        
+        # Save button for example 1 output
+        if st.session_state.show_examples and st.button("💾 Zapisz", key="save_example1_output", help="Zapisz zmiany w przykład 1 wyjście"):
+            success, message = save_text_file("example1_output.txt", example1_output)
+            if success:
+                st.success(message)
+            else:
+                st.error(message)
+    
+    with col_example2:
+        if st.session_state.show_examples:
             st.markdown("**Przykład 2**")
-            
             st.markdown("*Notatka wejściowa:*")
-            example2_input = st.text_area(
-                "Example 2 Input",
-                value=example2_input_loaded,
-                height=120,
-                help="Drugi przykład surowej notatki",
-                label_visibility="collapsed",
-                key="example2_input_area"
-            )
-            
-            # Save button for example 2 input
-            if st.button("💾 Zapisz", key="save_example2_input", help="Zapisz zmiany w przykład 2 wejście"):
-                success, message = save_text_file("example2_input.txt", example2_input)
-                if success:
-                    st.success(message)
-                else:
-                    st.error(message)
-            
-            st.markdown("*Oczekiwane wyjście:*")
-            example2_output = st.text_area(
-                "Example 2 Output",
-                value=example2_output_loaded,
-                height=120,
-                help="Drugi przykład sformatowanej notatki",
-                label_visibility="collapsed",
-                key="example2_output_area"
-            )
-            
-            # Save button for example 2 output
-            if st.button("💾 Zapisz", key="save_example2_output", help="Zapisz zmiany w przykład 2 wyjście"):
-                success, message = save_text_file("example2_output.txt", example2_output)
-                if success:
-                    st.success(message)
-                else:
-                    st.error(message)
+        example2_input = st.text_area(
+            "Example 2 Input",
+            value=example2_input_loaded,
+            height=120,
+            help="Drugi przykład surowej notatki",
+            label_visibility="collapsed",
+            key="example2_input_area"
+        )
         
+        # Save button for example 2 input
+        if st.session_state.show_examples and st.button("💾 Zapisz", key="save_example2_input", help="Zapisz zmiany w przykład 2 wejście"):
+            success, message = save_text_file("example2_input.txt", example2_input)
+            if success:
+                st.success(message)
+            else:
+                st.error(message)
+        
+        if st.session_state.show_examples:
+            st.markdown("*Oczekiwane wyjście:*")
+        example2_output = st.text_area(
+            "Example 2 Output",
+            value=example2_output_loaded,
+            height=120,
+            help="Drugi przykład sformatowanej notatki",
+            label_visibility="collapsed",
+            key="example2_output_area"
+        )
+        
+        # Save button for example 2 output
+        if st.session_state.show_examples and st.button("💾 Zapisz", key="save_example2_output", help="Zapisz zmiany w przykład 2 wyjście"):
+            success, message = save_text_file("example2_output.txt", example2_output)
+            if success:
+                st.success(message)
+            else:
+                st.error(message)
+    
+    # Hide the entire examples section visually when collapsed
+    if not st.session_state.show_examples:
+        st.markdown("""
+        <style>
+        div[data-testid="stTextArea"]:has(textarea[aria-label="Example 1 Input"]),
+        div[data-testid="stTextArea"]:has(textarea[aria-label="Example 1 Output"]),
+        div[data-testid="stTextArea"]:has(textarea[aria-label="Example 2 Input"]),
+        div[data-testid="stTextArea"]:has(textarea[aria-label="Example 2 Output"]) {
+            display: none;
+        }
+        </style>
+        """, unsafe_allow_html=True)
+    
+    if st.session_state.show_examples:
         st.divider()
-    else:
-        # Use loaded values when section is collapsed
-        example1_input = example1_input_loaded
-        example1_output = example1_output_loaded
-        example2_input = example2_input_loaded
-        example2_output = example2_output_loaded
 
     # Third Row - Input and Output
     st.subheader("📝 Formatowanie Nowej Notatki")
@@ -327,9 +347,12 @@ else:
         if st.button("🚀 Generuj Podsumowanie", type="primary", use_container_width=True):
             if new_input.strip():
                 with st.spinner("Generowanie podsumowania..."):
+                    # ALWAYS use current text box values regardless of visibility
                     generated_summary = generate_summary(
-                        client, model_choice, system_prompt, user_prompt,
-                        example1_input, example1_output, example2_input, example2_output,
+                        client, model_choice, 
+                        system_prompt, user_prompt,
+                        example1_input, example1_output, 
+                        example2_input, example2_output,
                         new_input, additional_notes
                     )
                     st.session_state.generated_summary = generated_summary
@@ -369,9 +392,12 @@ else:
                 if st.button("🔄 Regeneruj", help="Wygeneruj nowe podsumowanie"):
                     if new_input.strip():
                         with st.spinner("Generowanie nowego podsumowania..."):
+                            # ALWAYS use current text box values regardless of visibility
                             new_summary = generate_summary(
-                                client, model_choice, system_prompt, user_prompt,
-                                example1_input, example1_output, example2_input, example2_output,
+                                client, model_choice,
+                                system_prompt, user_prompt,
+                                example1_input, example1_output,
+                                example2_input, example2_output,
                                 new_input, additional_notes
                             )
                             st.session_state.generated_summary = new_summary
